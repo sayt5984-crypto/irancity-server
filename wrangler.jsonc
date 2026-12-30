@@ -1,0 +1,8 @@
+{
+  "name": "irancity-server",
+  "main": "worker.js",
+  "compatibility_date": "2025-01-01",
+  "workers_dev": true,
+  "durable_objects": { "bindings": [{ "name": "CITY", "class_name": "City" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["City"] }]
+}
