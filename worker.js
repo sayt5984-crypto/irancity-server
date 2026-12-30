@@ -2,7 +2,7 @@
  * رمزها فقط به‌صورت هش (PBKDF2) ذخیره می‌شوند و آیدی ورود هیچ‌وقت برای بازیکن دیگری ارسال نمی‌شود.
  * دیگران فقط «اسم» و «شناسهٔ ۶ حرفی» را می‌بینند. */
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'POST,OPTIONS' };
-const ADMIN_ID = '@admin', ADMIN_FIRST_PASSWORD = '@admin';
+const ADMIN_ID = 'admin', ADMIN_FIRST_PASSWORD = '@admin';
 const MAX_HP = 150, DAMAGE = 20, SALARY = 3000000, JAIL_MS = 2 * 60000, SAME_TARGET_MS = 10 * 60000, HEAL_MS = 2 * 60000;
 const WEAPONS = { baton: { range: 3.5, wait: 700 }, gun: { range: 32, wait: 1000 } };
 const PERMS = ['kick', 'mute', 'ban', 'forever', 'jail', 'announce'];
@@ -187,7 +187,7 @@ export class City {
       return new Response(null, { status: 101, webSocket: pair[0] });
     }
     const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
-    if (req.method !== 'POST' || !url.pathname.startsWith('/api/')) return reply({ ok: true, game: 'irancity' });
+    if (req.method !== 'POST' || !url.pathname.startsWith('/api/')) return reply({ ok: true, game: 'irancity', version: 2 });
     try {
       const text = await req.text();
       if (text.length > 250000) throw new Err('درخواست خیلی بزرگ است.', 413);
